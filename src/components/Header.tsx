@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useLocation } from "react-router-dom";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Mountain } from "lucide-react";
+import { Menu, X } from "lucide-react"; // no Mountain import now
 
 const Header = () => {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -25,9 +25,12 @@ const Header = () => {
         <div className="flex items-center justify-between h-20">
           {/* Logo */}
           <Link to="/" className="flex items-center space-x-3">
-            <div className="bg-gradient-accent p-2 rounded-lg">
-              <Mountain className="h-8 w-8 text-accent-foreground" />
-            </div>
+            {/* directly use your logo file without yellow box */}
+            <img
+              src="/logo.jpg" // your uploaded logo file
+              alt="Adventure Baltoro"
+              className="h-12 w-12 rounded-full object-cover" // circle + same size as footer
+            />
             <div>
               <h1 className="text-2xl font-heading font-bold text-primary">
                 Adventure Baltoro
@@ -45,9 +48,7 @@ const Header = () => {
                 key={item.name}
                 to={item.href}
                 className={`text-sm font-medium transition-colors duration-300 hover:text-accent ${
-                  isActive(item.href)
-                    ? "text-accent"
-                    : "text-foreground/80"
+                  isActive(item.href) ? "text-accent" : "text-foreground/80"
                 }`}
               >
                 {item.name}
@@ -85,9 +86,7 @@ const Header = () => {
                   to={item.href}
                   onClick={() => setIsMenuOpen(false)}
                   className={`text-base font-medium transition-colors duration-300 hover:text-accent ${
-                    isActive(item.href)
-                      ? "text-accent"
-                      : "text-foreground/80"
+                    isActive(item.href) ? "text-accent" : "text-foreground/80"
                   }`}
                 >
                   {item.name}

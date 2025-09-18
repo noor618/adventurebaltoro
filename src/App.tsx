@@ -1,12 +1,15 @@
+import WhatsAppButton from "./components/WhatsAppButton";
 import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { BrowserRouter, Routes, Route } from "react-router-dom";
+
 import Index from "./pages/Index";
 import NotFound from "./pages/NotFound";
 import About from "./pages/About";
-import Contact from "./pages/Contact";
+import Contact from "./pages/Contact";         // ✅ fixed
+import ThankYou from "./pages/ThankYou";       // ✅ fixed
 import Expeditions from "./pages/Expeditions";
 import Trekking from "./pages/Trekking";
 import JeepSafaris from "./pages/JeepSafaris";
@@ -28,6 +31,9 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <Routes>
+          {/* ✅ Added Thank You page */}
+          <Route path="/thank-you" element={<ThankYou />} />
+          
           <Route path="/" element={<Index />} />
           <Route path="/about" element={<About />} />
           <Route path="/contact" element={<Contact />} />
@@ -42,9 +48,13 @@ const App = () => (
           <Route path="/jeep-safaris/karakoram-highway-hunza-discovery" element={<KarakoramHighwayHunzaDiscovery />} />
           <Route path="/jeep-safaris/skardu-deosai-plains-safari" element={<SkarduDeosaiPlainsSafari />} />
           <Route path="/jeep-safaris/fairy-meadows-nanga-parbat-thrill-ride" element={<FairMeadowsNangaParbaThrill />} />
-          {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
+          
+          {/* Catch-all */}
           <Route path="*" element={<NotFound />} />
         </Routes>
+
+        {/* ✅ Render floating WhatsApp button on every page */}
+        <WhatsAppButton />
       </BrowserRouter>
     </TooltipProvider>
   </QueryClientProvider>

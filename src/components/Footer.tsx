@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { Mountain, Instagram, Facebook, Youtube, Mail, Phone, MapPin } from "lucide-react";
+import { Instagram, Facebook, Youtube, Mail, Phone, MapPin } from "lucide-react";
 
 const Footer = () => {
   return (
@@ -9,9 +9,12 @@ const Footer = () => {
           {/* Company Info */}
           <div className="space-y-4">
             <Link to="/" className="flex items-center space-x-3">
-              <div className="bg-gradient-accent p-2 rounded-lg">
-                <Mountain className="h-6 w-6 text-accent-foreground" />
-              </div>
+              {/* Logo without yellow border */}
+              <img
+                src="/logo.jpg"
+                alt="Adventure Baltoro"
+                className="h-12 w-12 rounded-full object-cover"
+              />
               <div>
                 <h3 className="text-xl font-heading font-bold">
                   Adventure Baltoro
@@ -22,7 +25,7 @@ const Footer = () => {
               </div>
             </Link>
             <p className="text-sm text-primary-foreground/80 leading-relaxed">
-              Your trusted partner in exploring Pakistan's majestic mountains. 
+              Your trusted partner in exploring Pakistan's majestic mountains.
               We transform challenging expeditions into seamless, life-changing journeys.
             </p>
             <div className="flex space-x-4">
@@ -43,26 +46,17 @@ const Footer = () => {
             <h4 className="text-lg font-heading font-semibold mb-4">Our Services</h4>
             <ul className="space-y-2">
               <li>
-                <Link 
-                  to="/expeditions" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <Link to="/expeditions" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   Expeditions
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/trekking" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <Link to="/trekking" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   Trekking
                 </Link>
               </li>
               <li>
-                <Link 
-                  to="/cultural-tours" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <Link to="/cultural-tours" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   Cultural Tours
                 </Link>
               </li>
@@ -74,26 +68,17 @@ const Footer = () => {
             <h4 className="text-lg font-heading font-semibold mb-4">Company</h4>
             <ul className="space-y-2">
               <li>
-                <Link 
-                  to="/about" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <Link to="/about" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   About Us
                 </Link>
               </li>
               <li>
-                <a 
-                  href="#" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <a href="#" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   Responsible Travel
                 </a>
               </li>
               <li>
-                <Link 
-                  to="/contact" 
-                  className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
-                >
+                <Link to="/contact" className="text-sm text-primary-foreground/80 hover:text-accent transition-colors">
                   Contact Us
                 </Link>
               </li>
@@ -106,8 +91,8 @@ const Footer = () => {
             <div className="space-y-3">
               <div className="flex items-center space-x-3">
                 <Mail className="h-4 w-4 text-accent" />
-                <a 
-                  href="mailto:info@adventurebaltoro.com" 
+                <a
+                  href="mailto:info@adventurebaltoro.com"
                   className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
                 >
                   info@adventurebaltoro.com
@@ -115,8 +100,8 @@ const Footer = () => {
               </div>
               <div className="flex items-center space-x-3">
                 <Phone className="h-4 w-4 text-accent" />
-                <a 
-                  href="tel:+92-123-456-7890" 
+                <a
+                  href="tel:+92-123-456-7890"
                   className="text-sm text-primary-foreground/80 hover:text-accent transition-colors"
                 >
                   +92-123-456-7890
@@ -125,7 +110,8 @@ const Footer = () => {
               <div className="flex items-start space-x-3">
                 <MapPin className="h-4 w-4 text-accent mt-0.5" />
                 <p className="text-sm text-primary-foreground/80">
-                  Skardu, Gilgit-Baltistan<br />
+                  Skardu, Gilgit-Baltistan
+                  <br />
                   Pakistan
                 </p>
               </div>

@@ -1,22 +1,21 @@
-// src/pages/ThankYou.tsx
+
+import React from "react";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
 
-export default function ThankYou() {
+const ThankYou = () => {
   return (
-    <div className="min-h-screen flex flex-col">
+    <div className="min-h-screen">
       <Header />
-      <section className="flex-1 flex items-center justify-center bg-background">
-        <div className="text-center px-6">
-          <h1 className="text-4xl md:text-5xl font-heading font-bold text-foreground mb-6">
-            🎉 Thank You!
-          </h1>
-          <p className="text-lg text-muted-foreground max-w-xl mx-auto">
-            Your expedition inquiry has been received. Our team will contact you within 24 hours.
-          </p>
-        </div>
+      <section className="pt-32 pb-20 text-center">
+        <h1 className="text-5xl font-bold text-primary mb-4">Thank You!</h1>
+        <p className="text-lg text-muted-foreground">
+          We’ve received your inquiry. Our team will contact you soon.
+        </p>
       </section>
       <Footer />
     </div>
   );
-}
+};
+
+export default ThankYou;

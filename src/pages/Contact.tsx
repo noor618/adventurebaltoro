@@ -13,21 +13,14 @@ import {
   Clock,
   Send
 } from "lucide-react";
-import HCaptcha from "@hcaptcha/react-hcaptcha"; // ✅ NEW import
 
 const Contact = () => {
   const [result, setResult] = React.useState("");
   const [hasKids, setHasKids] = React.useState<string>("no");
   const [kidsCount, setKidsCount] = React.useState<string>("");
-  const [captchaToken, setCaptchaToken] = React.useState<string>(""); // ✅ NEW state
 
   const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
     event.preventDefault();
-
-    if (!captchaToken) {
-      setResult("Please complete the captcha before submitting.");
-      return;
-    }
 
     setResult("Sending...");
     const formData = new FormData(event.currentTarget);
@@ -40,9 +33,6 @@ const Contact = () => {
     if (hasKids === "yes" && kidsCount) {
       formData.append("kidsCount", kidsCount);
     }
-
-    // ✅ Append captcha token
-    formData.append("h-captcha-response", captchaToken);
 
     const response = await fetch("https://api.web3forms.com/submit", {
       method: "POST",
@@ -269,14 +259,6 @@ const Contact = () => {
                     name="message"
                     placeholder="Any specific goals, dietary requirements, or questions you'd like to share..."
                     rows={4}
-                  />
-                </div>
-
-                {/* ✅ hCaptcha Widget */}
-                <div className="mt-4">
-                  <HCaptcha
-                    sitekey="b3f43d36-f2fe-47ae-9576-edea37588f74" // ✅ Your sitekey here
-                    onVerify={(token) => setCaptchaToken(token)}
                   />
                 </div>
 
